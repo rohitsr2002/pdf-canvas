@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+/* ABL Hospitech Design System
+   Primary: #E67E22 (Orange from logo) - HSL: 28 82% 52%
+   Secondary: #F39C12 (Light Orange) - HSL: 39 95% 51%
+   Dark: #D35400 (Deep Orange) - HSL: 24 100% 41%
+   Neutral: #2C3E50 (Dark Gray) - HSL: 210 29% 24%
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 29% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 29% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 29% 20%;
+
+    --primary: 28 82% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 39 95% 51%;
+    --secondary-foreground: 210 29% 15%;
+
+    --muted: 30 20% 96%;
+    --muted-foreground: 210 20% 45%;
+
+    --accent: 24 100% 41%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 28 82% 52%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(28 82% 52%) 0%, hsl(24 100% 41%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(39 95% 51%) 0%, hsl(28 82% 52%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(210, 29%, 15%, 0.9) 0%, hsla(210, 29%, 10%, 0.7) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsla(28, 82%, 52%, 0.15);
+    --shadow-elevated: 0 20px 50px -12px hsla(28, 82%, 52%, 0.3);
+    --shadow-glow: 0 0 40px -10px hsl(28 82% 52% / 0.5);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 29% 26%;
+    --sidebar-primary: 28 82% 52%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 39 95% 95%;
+    --sidebar-accent-foreground: 28 82% 52%;
+    --sidebar-border: 30 20% 88%;
+    --sidebar-ring: 28 82% 52%;
+  }
+
+  .dark {
+    --background: 210 29% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 25% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 25% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 28 82% 55%;
+    --primary-foreground: 210 29% 10%;
+
+    --secondary: 39 95% 51%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 25% 15%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 24 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 20%;
+    --ring: 28 82% 55%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(210 29% 8%) 0%, hsl(210 29% 5%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(210, 29%, 8%, 0.95) 0%, hsla(210, 29%, 5%, 0.8) 100%);
+    
+    --sidebar-background: 210 25% 10%;
+    --sidebar-foreground: 30 30% 95%;
+    --sidebar-primary: 28 82% 55%;
+    --sidebar-primary-foreground: 210 29% 10%;
+    --sidebar-accent: 210 20% 16%;
+    --sidebar-accent-foreground: 30 30% 95%;
+    --sidebar-border: 210 20% 16%;
+    --sidebar-ring: 28 82% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Roboto', Arial, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-accent-gradient {
+    background: var(--gradient-accent);
+  }
+
+  .bg-overlay-gradient {
+    background: var(--gradient-overlay);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.text-muted-foreground {
+    color: hsl(214deg 14.57% 11%);
+}
+.text-foreground\/80 {
+    color: hsl(0deg 0% 0% / 87%);
+}
+.text-foreground\/70 {
+    color: hsl(0deg 0% 0% / 82%);
+}
+.black{
+  background-color: black;
+}
+.contactbg{
+  background-color: #954500;
+}
+ 
